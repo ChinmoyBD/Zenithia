@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: html(content=~{::div})}">
+<div th:fragment="content">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title mb-0">Generate Reports</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h5>Job Applications Report</h5>
+                                    <p>Generate detailed report of all job applications</p>
+                                    <a href="/reports/generate?type=applications" class="btn btn-primary">
+                                        <i class="fas fa-download"></i> Download
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h5>Resume Analytics</h5>
+                                    <p>View analytics of resume submissions</p>
+                                    <a href="/reports/generate?type=analytics" class="btn btn-primary">
+                                        <i class="fas fa-chart-bar"></i> Generate
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h5>Custom Report</h5>
+                                    <p>Create a customized report</p>
+                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#customReportModal">
+                                        <i class="fas fa-cog"></i> Customize
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Report Modal -->
+    <div class="modal fade" id="customReportModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Custom Report</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="/reports/generate" method="get">
+                        <input type="hidden" name="type" value="custom">
+                        <div class="mb-3">
+                            <label class="form-label">Report Format</label>
+                            <select name="format" class="form-select">
+                                <option value="pdf">PDF</option>
+                                <option value="excel">Excel</option>
+                                <option value="csv">CSV</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Date Range</label>
+                            <input type="date" name="startDate" class="form-control mb-2">
+                            <input type="date" name="endDate" class="form-control">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Generate Report</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</html> 

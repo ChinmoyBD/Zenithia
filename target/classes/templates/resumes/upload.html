@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: html(content=~{::div})}">
+<div th:fragment="content">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title mb-0">Upload Resumes</h4>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/resumes/upload}" method="post" enctype="multipart/form-data">
+                        <div class="mb-4">
+                            <label class="form-label">Select Job Position</label>
+                            <select class="form-select" name="jobId" required>
+                                <option value="">Choose a job position</option>
+                                <th:block th:each="job : ${jobs}">
+                                    <option th:value="${job.id}" th:text="${job.title}"></option>
+                                </th:block>
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Upload Resumes (PDF only)</label>
+                            <div class="drop-zone">
+                                <span class="drop-zone__prompt">
+                                    <i class="fas fa-cloud-upload-alt fa-3x mb-3"></i>
+                                    <br>
+                                    Drop files here or click to upload
+                                </span>
+                                <input type="file" name="files" class="drop-zone__input" 
+                                       multiple accept=".pdf" required>
+                            </div>
+                        </div>
+
+                        <div class="selected-files mb-4" style="display: none;">
+                            <h6>Selected Files:</h6>
+                            <ul class="list-group" id="fileList"></ul>
+                        </div>
+
+                        <div class="text-end">
+                            <a href="/resumes" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-upload"></i> Upload & Process
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</html> 

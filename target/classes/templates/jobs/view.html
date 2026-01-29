@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: html(content=~{::div})}">
+<div th:fragment="content">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="card-title mb-0" th:text="${job.title}">Job Title</h4>
+                    <div class="btn-group">
+                        <a th:href="@{/jobs/{id}/edit(id=${job.id})}" class="btn btn-sm btn-primary">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        <form th:action="@{/jobs/{id}/delete(id=${job.id})}" method="post" style="display: inline;">
+                            <button type="submit" class="btn btn-sm btn-danger" 
+                                    onclick="return confirm('Are you sure you want to delete this job?')">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <h5 class="text-muted">Department</h5>
+                        <p th:text="${job.department}">Department</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5 class="text-muted">Experience Required</h5>
+                        <p th:text="${job.experienceRequired + ' years'}">Experience</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5 class="text-muted">Required Skills</h5>
+                        <p th:text="${job.skills}">Skills</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5 class="text-muted">Job Description</h5>
+                        <p th:text="${job.description}">Description</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5 class="text-muted">Requirements</h5>
+                        <p th:text="${job.requirements}">Requirements</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5 class="text-muted">Application Deadline</h5>
+                        <p th:text="${#temporals.format(job.deadline, 'MMMM dd, yyyy')}">Deadline</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5 class="text-muted">Status</h5>
+                        <span th:class="${'badge ' + (job.status == 'Active' ? 'bg-success' : 'bg-secondary')}"
+                              th:text="${job.status}">Status</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">
+                            Posted on: <span th:text="${#temporals.format(job.createdAt, 'MMMM dd, yyyy')}">Date</span>
+                        </small>
+                        <span class="badge bg-info" th:text="${job.applicationCount + ' Applications'}">0 Applications</span>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="/jobs" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Jobs
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+</html> 

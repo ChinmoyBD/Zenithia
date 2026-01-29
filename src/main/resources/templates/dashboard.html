@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: html(content=~{::div})}">
+<div th:fragment="content">
+    <div class="row mb-4">
+        <div class="col">
+            <h2 class="mb-4">Dashboard</h2>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card stats-card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Total Jobs</h5>
+                    <h2 class="card-text">15</h2>
+                    <p class="card-text"><small>Active positions</small></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stats-card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Total Resumes</h5>
+                    <h2 class="card-text">234</h2>
+                    <p class="card-text"><small>Processed applications</small></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stats-card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Shortlisted</h5>
+                    <h2 class="card-text">45</h2>
+                    <p class="card-text"><small>Qualified candidates</small></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stats-card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Success Rate</h5>
+                    <h2 class="card-text">19.2%</h2>
+                    <p class="card-text"><small>Shortlist ratio</small></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="/jobs/new" class="btn btn-gradient mb-2">
+                            <i class="fas fa-plus-circle"></i> Post New Job
+                        </a>
+                        <a href="/resumes/upload" class="btn btn-gradient mb-2">
+                            <i class="fas fa-upload"></i> Upload Resumes
+                        </a>
+                        <a href="/reports" class="btn btn-gradient">
+                            <i class="fas fa-chart-bar"></i> Generate Report
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Recent Activity</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">New Job Posted</h6>
+                                <small>3 mins ago</small>
+                            </div>
+                            <p class="mb-1">Senior Java Developer position added</p>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Resumes Processed</h6>
+                                <small>1 hour ago</small>
+                            </div>
+                            <p class="mb-1">25 new resumes analyzed</p>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Candidates Shortlisted</h6>
+                                <small>2 hours ago</small>
+                            </div>
+                            <p class="mb-1">5 candidates shortlisted for interview</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</html>
